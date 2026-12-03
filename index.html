@@ -24,11 +24,12 @@
             <p> BRASIL - PRIMEIRA EDIÇÃO NA AMÉRICA DO SUL</p>
             <h1> Copa do Mundo Feminina 2027</h1>
             <p>De 24 de junho a 25 de julho de 2027, com 32 seleções em 8 cidades-sede.</p>
+            <div>
+            <a href="jogos.html" class="btn-primary">Ver jogos do Brasil</a>
+            <a href="sedes.html" class="btn-outline">Conhecer as sedes</a>
+            </div>
 
-            <button type="button">Ver jogos do Brasil</button>
-            <button type="button">Conhecer as sedes</button>
-
-            <figure>
+            <figure class="placeholder">
                 <img src="img/inicial/selecao-brasileira-feminina-2023.jpg"
                 alt="Foto da Seleção Brasileira Feminina"
                 width="800" height="450">
@@ -74,8 +75,8 @@
 
         </section>
 
-        <section id="explore">
-            <h2>Explore a Copa</h2>
+        <section id="explore" aria-labelledby="explore-titulo">
+            <h2 id="explore-titulo">Explore a Copa</h2>
             <div>
                 <article>
                     <h3>32 Seleções</h3>
@@ -97,7 +98,12 @@
     </main>
 
     <footer>
-    <p>Projeto escolar de Desenvolvimento Web - Fontes dos Dados: </p>
+        <p>
+            Fontes dos dados:
+            <a href="https://www.fifa.com" target="_blank" rel="noopener noreferrer">FIFA</a>,
+            <a href="https://www.cbf.com.br" target="_blank" rel="noopener noreferrer">CBF</a>
+        </p>
+        <p>Projeto escolar de Desenvolvimento Web - Fontes dos Dados: </p>
     </footer>
 </body>
 </html>
