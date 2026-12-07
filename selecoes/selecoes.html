@@ -7,17 +7,46 @@
 </head>
 <body>
 <header>
-    <h1>Copa Feminina 2027</h1>
     <div>
+        <h2>Copa Feminina 2027</h2>
         <nav>
             <ul>
-                <li><a href="../tela%20inicial/index.html" aria-current="page">Início</a></li>
-                <li><a href="selecoes.html">Seleções</a></li>
+                <li><a href="../tela%20inicial/index.html">Início</a></li>
+                <li><a href="selecoes.html" aria-current="page">Seleções</a></li>
                 <li><a href="../sedes/sedes.html">Sedes</a></li>
                 <li><a href="../jogos/jogos.html">Jogos</a></li>
             </ul>
         </nav>
     </div>
 </header>
+<main>
+    <section class="painel-filtros" aria-label="Filtros de seleções">
+
+        <div class="botoes-confederacao" role="group" aria-label="Filtro por confederação">
+            <button type="button" class="btn-filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="btn-filtro" data-filtro="AFC" aria-pressed="false">AFC</button>
+            <button type="button" class="btn-filtro" data-filtro="CAF" aria-pressed="false">CAF</button>
+            <button type="button" class="btn-filtro" data-filtro="CONCACAF" aria-pressed="false">CONCACAF</button>
+            <button type="button" class="btn-filtro" data-filtro="CONMEBOL" aria-pressed="false">CONMEBOL</button>
+            <button type="button" class="btn-filtro" data-filtro="OFC" aria-pressed="false">OFC</button>
+            <button type="button" class="btn-filtro" data-filtro="UEFA" aria-pressed="false">UEFA</button>
+        </div>
+
+        <div class="barra-pesquisa" >
+            <div class="campo-busca">
+                <label for="busca-selecao">Buscar seleção </label>
+                <input
+                    type="search"
+                    id="busca-selecao"
+                    name="busca-selecao"
+                    placeholder="Digite um nome">
+            </div>
+
+            <p class="contador-selecoes" aria-live="polite">
+            Mostrando <span id="total-selecoes">[N]</span> seleções
+            </p>
+        </div>
+    </section>
+</main>
 </body>
 </html>
