@@ -239,6 +239,22 @@ main {
 .btn-enviar:hover {
     background-color: #374151;
 }
+footer {
+    border-top: 1px solid #BDBDBD;
+    margin-top: 64px;
+}
+
+footer p {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    font-size: 14px;
+    color: #555555;
+}
+
+footer a {
+    color: #1F1F1F;
+}
 @media (max-width: 850px) {
     .layout-jogos {
         grid-template-columns: 1fr;
