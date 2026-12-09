@@ -1,0 +1,156 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1F1F1F;
+    background: #FFFFFF;
+    line-height: 1.5;
+}
+header {
+    border-bottom: 1px solid #BDBDBD;
+}
+header > div {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+header > div > a {
+    font-weight: 700;
+    font-size: 20px;
+    color: #1F1F1F;
+    text-decoration: none;
+    padding: 10px 0;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+nav a {
+    display: inline-block;
+    padding: 12px 14px;
+    color: #1F1F1F;
+    text-decoration: none;
+}
+nav a[aria-current="page"] {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+.layout-jogos {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: start;
+}
+#jogos-Brasil {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+#jogos-Brasil > div:first-child h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1F1F1F;
+    margin-bottom: 4px;
+}
+#jogos-Brasil > div:first-child p {
+    font-size: 0.95rem;
+    color: #4B5563;
+}
+.cards-jogos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cards-jogos article {
+    border: 1px solid #BDBDBD;
+    border-radius: 12px;
+    padding: 16px 20px;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+.data-jogo {
+    background-color: #EFEFEF;
+    border-radius: 8px;
+    width: 84px;
+    height: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: #4B5563;
+    flex-shrink: 0;
+}
+.data-jogo span {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1F1F1F;
+    line-height: 1.1;
+}
+.cards-jogos article div h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1F1F1F;
+    margin-bottom: 4px;
+}
+.bandeira-mini {
+    width: 24px;
+    height: 16px;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid #E5E7EB;
+    flex-shrink: 0;
+}
+.cards-jogos article div p {
+    display: inline;
+    font-size: 0.9rem;
+    color: #4B5563;
+}
+.cards-jogos article div p + p::before {
+    content: " · ";
+}
+
+
+
+
+
+
+
+
+
+
