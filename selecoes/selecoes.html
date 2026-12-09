@@ -394,5 +394,72 @@
     </p>
     <p>Projeto escolar de Desenvolvimento Web</p>
 </footer>
-</body>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const botoes = document.querySelectorAll('.btn-filtro');
+        const campoBusca = document.getElementById('busca-selecao');
+        const cards = document.querySelectorAll('.cards-selecao');
+        const contador = document.querySelector('.contador-selecoes');
+
+        let confederacaoAtiva = 'todas';
+
+        const normalizarTexto = (texto) => {
+            return texto
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        };
+        function filtrarSelecoes() {
+            const termoBusca = normalizarTexto(campoBusca.value.trim());
+            let visiveis = 0;
+
+            cards.forEach((card) => {
+                const confedCard = card.dataset.confederacao;
+                const nomeSelecao = normalizarTexto(card.querySelector('h3').textContent);
+
+                const bateConfederacao = confederacaoAtiva === 'todas' || confedCard === confederacaoAtiva;
+                const bateNome = nomeSelecao.includes(termoBusca);
+
+                if (bateConfederacao && bateNome) {
+                    card.style.display = '';
+                    visiveis++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            if (contador) {
+                contador.textContent = visiveis === 1
+                    ? 'Mostrando 1 seleção'
+                    : `Mostrando ${visiveis} seleções`;
+            }
+        }
+        botoes.forEach((botao) => {
+            botao.addEventListener('click', () => {
+
+                botoes.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+                botao.setAttribute('aria-pressed', 'true');
+
+                confederacaoAtiva = botao.dataset.filtro || botao.textContent.trim();
+
+                if (normalizarTexto(confederacaoAtiva) === 'todas') {
+                    confederacaoAtiva = 'todas';
+                }
+                filtrarSelecoes();
+            });
+        });
+        if (campoBusca) {
+            campoBusca.addEventListener('input', filtrarSelecoes);
+        }
+        filtrarSelecoes();
+    });
+</script>
+
+
+
+
+
+
+
+
+    </body>
 </html>
