@@ -137,5 +137,62 @@
     <p>Projeto escolar de Desenvolvimento Web</p>
 </footer>
 
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('form-palpite');
+
+        if (!form) return;
+
+        const mensagemFeedback = document.createElement('p');
+        mensagemFeedback.setAttribute('role', 'status');
+        mensagemFeedback.style.marginTop = '8px';
+        mensagemFeedback.style.fontSize = '0.9rem';
+        mensagemFeedback.style.fontWeight = '600';
+        form.appendChild(mensagemFeedback);
+
+        form.addEventListener('submit', (evento) => {
+            evento.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            const palpites = [
+                {
+                    jogo: 'Brasil x [Adversária] (24/06)',
+                    brasil: document.getElementById('gols-brasil-1').value,
+                    adversaria: document.getElementById('gols-adv-1').value
+                },
+                {
+                    jogo: 'Brasil x [Adversária] (29/06)',
+                    brasil: document.getElementById('gols-brasil-2').value,
+                    adversaria: document.getElementById('gols-adv-2').value
+                },
+                {
+                    jogo: 'Brasil x [Adversária] (04/07)',
+                    brasil: document.getElementById('gols-brasil-3').value,
+                    adversaria: document.getElementById('gols-adv-3').value
+                }
+            ];
+
+            const temPlacarCompleto = palpites.some(p => p.brasil !== '' && p.adversaria !== '');
+
+            if (!temPlacarCompleto) {
+                mensagemFeedback.style.color = '#B91C1C';
+                mensagemFeedback.textContent = 'Preencha os dois placares de pelo menos um jogo antes de enviar.';
+                return;
+            }
+
+            const registro = { nome, email, palpites, dataEnvio: new Date().toISOString() };
+            localStorage.setItem('palpiteCopa2027', JSON.stringify(registro));
+
+            mensagemFeedback.style.color = '#15803D';
+            mensagemFeedback.textContent = `Obrigado, ${nome}! Seu palpite foi registrado com sucesso.`;
+
+            form.reset();
+        });
+    });
+</script>
+
+
 </body>
 </html>
