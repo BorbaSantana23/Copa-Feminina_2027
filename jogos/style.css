@@ -144,6 +144,113 @@ main {
 .cards-jogos article div p + p::before {
     content: " · ";
 }
+#form-palpite {
+    background-color: #F3F4F6;
+    border-radius: 12px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cabecalho-form h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1F1F1F;
+    margin-bottom: 4px;
+}
+
+.cabecalho-form p {
+    font-size: 0.85rem;
+    color: #4B5563;
+}
+.campo-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.campo-texto label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1F1F1F;
+}
+.campo-texto input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #BDBDBD;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+.grupo-jogo {
+    border: 1px solid #D1D5DB;
+    border-radius: 10px;
+    padding: 12px 16px 16px;
+    background-color: #FAFAFA;
+}
+.grupo-jogo legend {
+    padding: 0 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1F1F1F;
+}
+.grade-placar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.campo-gols {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-gols label {
+    font-size: 0.8rem;
+    color: #374151;
+}
+
+.campo-gols input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #BDBDBD;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+.btn-enviar {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 12px 24px;
+    background-color: #1F1F1F;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-enviar:hover {
+    background-color: #374151;
+}
+@media (max-width: 850px) {
+    .layout-jogos {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+
 
 
 
