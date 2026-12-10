@@ -1,3 +1,17 @@
+:root {
+    --bg-pagina: #E5E7EB;        /* Cinza sólido suave */
+    --bg-card: #F8FAFC;          /* Off-white limpo para cards e molduras */
+    --bg-secundario: #D1D5DB;    /* Cinza médio para rodapé */
+
+    --verde-floresta: #1B4332;   /* Verde escuro fechado */
+    --verde-hover: #143326;      /* Verde profundo para hover */
+    --ardosia: #1E293B;          /* Azul-ardósia escuro */
+    --dourado-fosco: #B48A3E;    /* Toque sutil de dourado */
+
+    --borda: #94A3B8;            /* Contornos nítidos */
+    --texto-principal: #0F172A;  /* Preto suave */
+    --texto-suave: #475569;      /* Cinza escuro para subtítulos */
+}
 * {
     box-sizing: border-box;
     margin: 0;
@@ -15,12 +29,13 @@
 }
 body {
     font-family: 'Inter', system-ui, sans-serif;
-    color: #1F1F1F;
-    background: #FFFFFF;
+    color: var(--texto-principal);
+    background-color: var(--bg-pagina);
     line-height: 1.5;
 }
 header {
-    border-bottom: 1px solid #BDBDBD;
+    background-color: var(--verde-floresta);
+    border-bottom: 3px solid var(--dourado-fosco);
 }
 header > div {
     max-width: 1200px;
@@ -31,11 +46,12 @@ header > div {
     gap: 12px;
     align-items: center;
     justify-content: space-between;
+    color: #F8FAFC;
 }
 header > div > a {
     font-weight: 700;
     font-size: 20px;
-    color: #1F1F1F;
+    color: #F8FAFC;
     text-decoration: none;
     padding: 10px 0;
 }
@@ -48,23 +64,25 @@ nav ul {
 nav a {
     display: inline-block;
     padding: 12px 14px;
-    color: #1F1F1F;
+    color: #CBD5E1;
     text-decoration: none;
+    transition: color 0.2s ease;
+}
+nav a:hover {
+    color: #FFFFFF;
 }
 nav a[aria-current="page"] {
+    color: #FFFFFF;
     font-weight: 700;
     text-decoration: underline;
+    text-decoration-color: var(--dourado-fosco);
+    text-decoration-thickness: 2.5px;
     text-underline-offset: 6px;
 }
 main {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 24px;
-}
-.layout-jogos {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 24px;
+    padding: 40px 24px 0;
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     gap: 40px;
@@ -78,12 +96,12 @@ main {
 #jogos-Brasil > div:first-child h1 {
     font-size: 28px;
     font-weight: 700;
-    color: #1F1F1F;
+    color: var(--texto-principal);
     margin-bottom: 4px;
 }
 #jogos-Brasil > div:first-child p {
     font-size: 0.95rem;
-    color: #4B5563;
+    color: var(--texto-suave);
 }
 .cards-jogos {
     display: flex;
@@ -92,16 +110,22 @@ main {
 }
 
 .cards-jogos article {
-    border: 1px solid #BDBDBD;
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--borda);
     border-radius: 12px;
     padding: 16px 20px;
-    background-color: #FFFFFF;
     display: flex;
     align-items: center;
     gap: 24px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.cards-jogos article:hover {
+    transform: translateY(-2px);
+    border-color: var(--verde-floresta);
 }
 .data-jogo {
-    background-color: #EFEFEF;
+    background-color: var(--verde-floresta);
+    border: 1.5px solid var(--dourado-fosco);
     border-radius: 8px;
     width: 84px;
     height: 76px;
@@ -110,13 +134,13 @@ main {
     align-items: center;
     justify-content: center;
     font-size: 0.85rem;
-    color: #4B5563;
+    color: #CBD5E1;
     flex-shrink: 0;
 }
 .data-jogo span {
     font-size: 1.4rem;
     font-weight: 700;
-    color: #1F1F1F;
+    color: #FFFFFF;
     line-height: 1.1;
 }
 .cards-jogos article div h3 {
@@ -125,7 +149,7 @@ main {
     gap: 8px;
     font-size: 1.15rem;
     font-weight: 700;
-    color: #1F1F1F;
+    color: var(--texto-principal);
     margin-bottom: 4px;
 }
 .bandeira-mini {
@@ -133,19 +157,20 @@ main {
     height: 16px;
     object-fit: cover;
     border-radius: 3px;
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--borda);
     flex-shrink: 0;
 }
 .cards-jogos article div p {
     display: inline;
     font-size: 0.9rem;
-    color: #4B5563;
+    color: var(--texto-suave);
 }
 .cards-jogos article div p + p::before {
     content: " · ";
 }
 #form-palpite {
-    background-color: #F3F4F6;
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--borda);
     border-radius: 12px;
     padding: 28px 24px;
     display: flex;
@@ -156,13 +181,13 @@ main {
 .cabecalho-form h2 {
     font-size: 22px;
     font-weight: 700;
-    color: #1F1F1F;
+    color: var(--texto-principal);
     margin-bottom: 4px;
 }
 
 .cabecalho-form p {
     font-size: 0.85rem;
-    color: #4B5563;
+    color: var(--texto-suave);
 }
 .campo-texto {
     display: flex;
@@ -172,36 +197,46 @@ main {
 .campo-texto label {
     font-size: 0.85rem;
     font-weight: 700;
-    color: #1F1F1F;
+    color: var(--texto-principal);
 }
 .campo-texto input {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid #BDBDBD;
+    border: 1.5px solid var(--borda);
     border-radius: 8px;
     background-color: #FFFFFF;
     font-family: inherit;
     font-size: 0.95rem;
+    color: var(--texto-principal);
+}
+.campo-texto input:focus,
+.campo-gols input:focus {
+    outline: none;
+    border-color: var(--verde-floresta);
 }
 .grupo-jogo {
-    border: 1px solid #D1D5DB;
+    border: 1.5px solid var(--borda);
     border-radius: 10px;
     padding: 12px 16px 16px;
-    background-color: #FAFAFA;
+    background-color: var(--bg-pagina);
 }
 .grupo-jogo legend {
-    padding: 0 8px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda);
     font-size: 0.85rem;
     font-weight: 700;
-    color: #1F1F1F;
+    color: var(--verde-floresta);
 }
 .grade-placar {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
 }
 
 .campo-gols {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -209,23 +244,25 @@ main {
 
 .campo-gols label {
     font-size: 0.8rem;
-    color: #374151;
+    font-weight: 600;
+    color: var(--texto-suave);
 }
 
 .campo-gols input {
     width: 100%;
     padding: 9px 12px;
-    border: 1px solid #BDBDBD;
+    border: 1.5px solid var(--borda);
     border-radius: 8px;
     background-color: #FFFFFF;
     font-family: inherit;
     font-size: 0.95rem;
+    color: var(--texto-principal);
 }
 .btn-enviar {
     align-self: flex-start;
     margin-top: 4px;
     padding: 12px 24px;
-    background-color: #1F1F1F;
+    background-color: var(--verde-floresta);
     color: #FFFFFF;
     border: none;
     border-radius: 8px;
@@ -237,11 +274,13 @@ main {
 }
 
 .btn-enviar:hover {
-    background-color: #374151;
+    background-color: var(--verde-hover);
 }
 footer {
-    border-top: 1px solid #BDBDBD;
+    background: var(--bg-secundario);
+    border-top: 1.5px solid var(--borda);
     margin-top: 64px;
+    padding: 24px 0;
 }
 
 footer p {
@@ -249,11 +288,12 @@ footer p {
     margin: 0 auto;
     padding: 24px;
     font-size: 14px;
-    color: #555555;
+    color: var(--texto-suave);
 }
 
 footer a {
-    color: #1F1F1F;
+    color: var(--verde-floresta);
+    font-weight: 600;
 }
 @media (max-width: 850px) {
     .layout-jogos {
