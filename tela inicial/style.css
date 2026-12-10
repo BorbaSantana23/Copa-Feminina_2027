@@ -1,16 +1,23 @@
-/* ==========================================================
-   Copa Feminina 2027 — Wireframe visual
-   Fonte: Inter · Paleta: preto, branco e cinzas
-   ========================================================== */
+:root {
+    --bg-pagina: #E5E7EB;        /* Cinza sólido suave */
+    --bg-card: #F8FAFC;          /* Off-white limpo para cards e molduras */
+    --bg-secundario: #D1D5DB;    /* Cinza médio para rodapé */
 
-/* ---------- Reset ---------- */
+    --verde-floresta: #1B4332;   /* Verde escuro fechado */
+    --verde-hover: #143326;      /* Verde profundo para hover */
+    --ardosia: #1E293B;          /* Azul-ardósia escuro */
+    --dourado-fosco: #B48A3E;    /* Toque sutil de dourado */
+
+    --borda: #94A3B8;            /* Contornos nítidos */
+    --texto-principal: #0F172A;  /* Preto suave */
+    --texto-suave: #475569;      /* Cinza escuro para subtítulos */
+}
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* Acessibilidade: texto só para leitores de tela */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -24,13 +31,13 @@
 
 body {
     font-family: 'Inter', system-ui, sans-serif;
-    color: #1F1F1F;
-    background: #FFFFFF;
+    color: var(--texto-principal);
+    background-color: var(--bg-pagina);
     line-height: 1.5;
 }
-
 header {
-    border-bottom: 1px solid #BDBDBD;
+    background-color: var(--verde-floresta);
+    border-bottom: 3px solid var(--dourado-fosco);
 }
 header > div {
     max-width: 1200px;
@@ -42,10 +49,11 @@ header > div {
     align-items: center;
     justify-content: space-between;
 }
+header > div > h2,
 header > div > a {
     font-weight: 700;
     font-size: 20px;
-    color: #1F1F1F;
+    color: #F8FAFC;
     text-decoration: none;
     padding: 10px 0;
 }
@@ -58,13 +66,19 @@ nav ul {
 nav a {
     display: inline-block;
     padding: 12px 14px;
-    color: #1F1F1F;
+    color: #CBD5E1;
     text-decoration: none;
+    transition: color 0.2s ease;
 }
-
+nav a:hover {
+    color: #FFFFFF;
+}
 nav a[aria-current="page"] {
+    color: #FFFFFF;
     font-weight: 700;
     text-decoration: underline;
+    text-decoration-color: var(--dourado-fosco);
+    text-decoration-thickness: 2.5px;
     text-underline-offset: 6px;
 }
 main{
@@ -85,14 +99,22 @@ main{
     flex-direction: column;
     gap: 16px;
 }
+#hero > div:first-child > p:first-child {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--verde-floresta);
+}
+
 #hero h1 {
     font-size: 48px;
     line-height: 1.1;
+    color: var(--texto-principal);
 }
 
-#hero > div:first-child > p {
+#hero > div:first-child > p:nth-of-type(2) {
     font-size: 18px;
-    color: #444444;
+    color: var(--texto-suave);
 }
 
 #hero > div:first-child > div {
@@ -101,50 +123,58 @@ main{
     gap: 12px;
     margin-top: 8px;
 }
+
 .placeholder {
     flex: 1 1 380px;
-    aspect-ratio: 4 / 3;
-    border: 2px dashed #9E9E9E;
-    background: #F2F2F2;
+    border: 1.5px solid var(--borda);
+    background: var(--bg-card);
     border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #555555;
-    font-size: 15px;
-    text-align: center;
-    padding: 8px;
+    padding: 10px;
+    height: fit-content;
+    box-shadow: 0 10px 25px rgba(15,23,42,0.12);
+
 }
 .placeholder img {
     display: block;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
 }
-/* ---------- Botões ---------- */
 .btn-primary {
     display: inline-block;
     padding: 14px 22px;
-    background: #1F1F1F;
+    background: var(--verde-floresta);
     color: #FFFFFF;
     text-decoration: none;
+    border: 1.5px solid var(--verde-floresta);
     border-radius: 8px;
     font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn-primary:hover {
+    background: var(--verde-hover);
+    border-color: var(--verde-hover);
 }
 
 .btn-outline {
     display: inline-block;
     padding: 14px 22px;
-    border: 2px solid #1F1F1F;
-    color: #1F1F1F;
+    border: 1.5px solid var(--verde-floresta);
+    color: var(--verde-floresta);
     text-decoration: none;
     border-radius: 8px;
     font-weight: 600;
-    background: transparent;
+    background: var(--bg-card);
+    transition: all 0.2s ease;
 }
-/* ---------- Contagem regressiva (#contagem) ---------- */
+.btn-outline:hover {
+    background: var(--verde-floresta);
+    color: #FFFFFF;
+}
 #contagem {
-    background: #F2F2F2;
+    background: var(--verde-floresta);
+    color: #F8FAFC;
+    border: 1.5px solid var(--verde-hover);
     border-radius: 12px;
     padding: 32px 24px;
     display: flex;
@@ -153,9 +183,12 @@ main{
     align-items: center;
     text-align: center;
 }
+
 #contagem h2 {
     font-size: 24px;
+    color: #F8FAFC;
 }
+
 #contagem > div {
     display: flex;
     flex-wrap: wrap;
@@ -164,8 +197,8 @@ main{
 }
 
 #contagem > div > div {
-    background: #FFFFFF;
-    border: 1px solid #BDBDBD;
+    background: var(--bg-card);
+    border: 1.5px solid var(--dourado-fosco);
     border-radius: 10px;
     padding: 16px 20px;
     min-width: 88px;
@@ -178,17 +211,25 @@ main{
 #contagem span {
     font-size: 24px;
     font-weight: 700;
+    color: var(--verde-floresta);
 }
 
 #contagem > div > div > span:last-child {
     font-size: 14px;
     font-weight: 400;
-    color: #555555;
+    color: var(--texto-suave);
 }
-/* ---------- Ingressos (#ingressos) ---------- */
+
+#contagem > p {
+    font-size: 14px;
+    color: #CBD5E1;
+}
+
 #ingressos {
     margin-top: 32px;
-    border: 2px solid #1F1F1F;
+    background: var(--bg-card);
+    border: 1.5px solid var(--borda);
+    border-left: 6px solid var(--dourado-fosco);
     border-radius: 12px;
     padding: 28px 24px;
     display: flex;
@@ -207,13 +248,24 @@ main{
 
 #ingressos h2 {
     font-size: 26px;
+    color: var(--texto-principal);
 }
 
 #ingressos p {
     font-size: 16px;
-    color: #444444;
+    color: var(--texto-suave);
 }
-/* ---------- Explore a Copa (#explore) ---------- */
+
+#ingressos .btn-primary {
+    background: var(--ardosia);
+    border-color: var(--ardosia);
+}
+
+#ingressos .btn-primary:hover {
+    background: var(--verde-floresta);
+    border-color: var(--verde-floresta);
+}
+
 #explore {
     padding: 56px 0 0;
     display: flex;
@@ -223,55 +275,73 @@ main{
 
 #explore > h2 {
     font-size: 28px;
+    color: var(--texto-principal);
 }
 
 #explore > div {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 24px;
 }
 
 #explore article {
-    border: 1px solid #BDBDBD;
+    background: var(--bg-card);
+    border: 1.5px solid var(--borda);
     border-radius: 12px;
     padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+#explore article:hover {
+    transform: translateY(-3px);
+    border-color: var(--verde-floresta);
 }
 
 #explore h3 {
     font-size: 20px;
+    color: var(--texto-principal);
 }
 
 #explore article p {
-    color: #444444;
+    color: var(--texto-suave);
 }
 
 #explore article a {
-    color: #1F1F1F;
-    font-weight: 600;
+    color: var(--verde-floresta);
+    font-weight: 700;
     text-decoration: none;
-    padding: 10px 0;
+    padding: 10px 0 0;
+    margin-top: auto;
 }
-/* ---------- Footer ---------- */
+
+#explore article a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 footer {
-    border-top: 1px solid #BDBDBD;
+    background: var(--bg-secundario);
+    border-top: 1.5px solid var(--borda);
     margin-top: 64px;
+    padding: 24px 0;
 }
 
 footer p {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 24px;
+    padding: 4px 24px;
     font-size: 14px;
-    color: #555555;
+    color: var(--texto-suave);
 }
 
 footer a {
-    color: #1F1F1F;
+    color: var(--verde-floresta);
+    font-weight: 600;
 }
-/* ---------- Responsivo ---------- */
+
 @media (max-width: 640px) {
     #hero h1 {
         font-size: 32px;
