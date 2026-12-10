@@ -93,16 +93,32 @@ main {
     flex-direction: column;
     gap: 24px;
 }
-#jogos-Brasil > div:first-child h1 {
+.banner-cabecalho {
+    padding: 28px 24px;
+    border-radius: 12px;
+    border: 1.5px solid var(--borda);
+    border-left: 6px solid var(--dourado-fosco);
+    background-image:
+            linear-gradient(135deg, rgba(27, 67, 50, 0.88), rgba(15, 23, 42, 0.85)),
+            url('../img/jogosImg/banner-jogos.avif');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.banner-cabecalho h1 {
     font-size: 28px;
     font-weight: 700;
-    color: var(--texto-principal);
-    margin-bottom: 4px;
+    color: #F8FAFC;
 }
-#jogos-Brasil > div:first-child p {
+
+.banner-cabecalho p {
     font-size: 0.95rem;
-    color: var(--texto-suave);
+    color: #CBD5E1;
 }
+
 .cards-jogos {
     display: flex;
     flex-direction: column;
