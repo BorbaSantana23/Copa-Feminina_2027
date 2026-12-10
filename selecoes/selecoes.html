@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa Feminina 2027 - Brasil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div>
+        <h2>Copa Feminina 2027</h2>
+        <nav>
+            <ul>
+                <li><a href="../tela%20inicial/index.html">Início</a></li>
+                <li><a href="selecoes.html" aria-current="page">Seleções</a></li>
+                <li><a href="../sedes/sedes.html">Sedes</a></li>
+                <li><a href="../jogos/jogos.html">Jogos</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main>
+    <section>
+        <h1>Seleções classificadas</h1>
+        <p>32 vagas no total. A lista cresce conforme as eliminatórias e a repescagem terminam.</p>
+    </section>
+    <section class="painel-filtros" aria-label="Filtros de seleções">
+
+        <div class="botoes-confederacao" role="group" aria-label="Filtro por confederação">
+            <button type="button" class="btn-filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="btn-filtro" data-filtro="AFC" aria-pressed="false">AFC</button>
+            <button type="button" class="btn-filtro" data-filtro="CAF" aria-pressed="false">CAF</button>
+            <button type="button" class="btn-filtro" data-filtro="CONCACAF" aria-pressed="false">CONCACAF</button>
+            <button type="button" class="btn-filtro" data-filtro="CONMEBOL" aria-pressed="false">CONMEBOL</button>
+            <button type="button" class="btn-filtro" data-filtro="OFC" aria-pressed="false">OFC</button>
+            <button type="button" class="btn-filtro" data-filtro="UEFA" aria-pressed="false">UEFA</button>
+        </div>
+
+        <div class="barra-pesquisa" >
+            <div class="campo-busca">
+                <label for="busca-selecao">Buscar seleção </label>
+                <input
+                    type="search"
+                    id="busca-selecao"
+                    name="busca-selecao"
+                    placeholder="Digite um nome">
+            </div>
+
+            <p class="contador-selecoes" aria-live="polite">
+            Mostrando <span id="total-selecoes">[N]</span> seleções
+            </p>
+        </div>
+    </section>
+
+    <section class="grade-selecoes" aria-label="Lista de seleções">
+
+        <article class="cards-selecao" data-confederacao="UEFA">
+            <figure class="bandeira-container">
+                <img src="../img/selecoesimg/UEFA/de.png"
+                     alt="Bandeira da Alemanha">
+            </figure>
+            <div class="card-conteudo">
+                <h3>Alemanha</h3>
+                <span class="tag-confederacao">UEFA</span>
+            </div>
+        </article>
+
+        <article class="cards-selecao" data-confederacao="CAF">
+            <figure class="bandeira-container">
+                <img src="../img/selecoesimg/CAF/al.png"
+                     alt="Bandeira da Argélia">
+            </figure>
+            <div class="card-conteudo">
+                <h3>Argélia</h3>
+                <span class="tag-confederacao">CAF</span>
+            </div>
+        </article>
+
+        <article class="cards-selecao" data-confederacao="CONMEBOL">
+            <figure class="bandeira-container">
+                <img src="../img/selecoesimg/CONMEBOL/ar.png"
+                     alt="Bandeira da Argentina">
+            </figure>
+            <div class="card-conteudo">
+                <h3>Argentina</h3>
+                <span class="tag-confederacao">CONMEBOL</span>
+            </div>
+        </article>
+
+        <article class="cards-selecao" data-confederacao="AFC">
+            <figure class="bandeira-container">
+                <img src="../img/selecoesimg/AFC/au.png"
+                     alt="Bandeira da Austrália">
+            </figure>
+            <div class="card-conteudo">
+                <h3>Austrália</h3>
+                <span class="tag-confederacao">AFC</span>
+            </div>
+        </article>
+
+        <article class="cards-selecao" data-confederacao="CONMEBOL">
+            <figure class="bandeira-container">
+                <img src="../img/selecoesimg/CONMEBOL/br.png"
+                     alt="Bandeira do Brasil">
+            </figure>
+            <div class="card-conteudo">
+                <h3>Brasil</h3>
+                <span class="tag-confederacao">CONMEBOL</span>
+            </div>
+        </article>
+
+        <article class="cards-selecao" data-confederacao="CAF">
+            <figure class="bandeira-container">
+                <img src="../img/selecoesimg/CAF/cm.png"
+                     alt="Bandeira do Camarões">
+            </figure>
+            <div class="card-conteudo">
+                <h3>Camarões</h3>
+                <span class="tag-confederacao">CAF</span>
+            </div>
+        </article>
+
+        <article class="cards-selecao" data-confederacao="CONCACAF">
+            <figure class="bandeira-container">
+                <img src="../img/selecoesimg/CONCACAF/ca.png"
+                     alt="Bandeira do Canadá">
+            </figure>
+            <div class="card-conteudo">
+                <h3>Canadá</h3>
+                <span class="tag-confederacao">CONCACAF</span>
+            </div>
+        </article>
+
+        <article class="cards-selecao" data-confederacao="AFC">
+            <figure class="bandeira-container">
+                <img src="../img/selecoesimg/AFC/cn.png"
+                     alt="Bandeira da China">
+            </figure>
+            <div class="card-conteudo">
+                <h3>China</h3>
+                <span class="tag-confederacao">AFC</span>
+            </div>
+        </article>
+
+        <article class="cards-selecao" data-confederacao="CONMEBOL">
+            <figure class="bandeira-container">
+                <img src="../img/selecoesimg/CONMEBOL/co.png"
+                     alt="Bandeira da Colômbia">
+            </figure>
+            <div class="card-conteudo">
+                <h3>Colômbia</h3>
+                <span class="tag-confederacao">CONMEBOL</span>
+            </div>
+        </article>
+
+    <article class="cards-selecao" data-confederacao="AFC">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/AFC/kp.png"
+                 alt="Bandeira da Coréia do Norte">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Coréia do Norte</h3>
+            <span class="tag-confederacao">AFC</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="AFC">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/AFC/kr.png"
+                 alt="Bandeira da Coréia do Sul">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Coréia do Sul</h3>
+            <span class="tag-confederacao">AFC</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="UEFA">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/UEFA/dk.png"
+                 alt="Bandeira da Dinamarca">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Dinamarca</h3>
+            <span class="tag-confederacao">UEFA</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="UEFA">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/UEFA/es.png"
+                 alt="Bandeira da Espanha">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Espanha</h3>
+            <span class="tag-confederacao">UEFA</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="CONCACAF">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/CONCACAF/us.png"
+                 alt="Bandeira dos Estados Unidos da América">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Estados Unidos da América</h3>
+            <span class="tag-confederacao">CONCACAF</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="AFC">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/AFC/ph.png"
+                 alt="Bandeira das Filipinas">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Filipinas</h3>
+            <span class="tag-confederacao">AFC</span>
+        </div>
+    </article>
+
+
+    <article class="cards-selecao" data-confederacao="UEFA">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/UEFA/fr.png"
+                 alt="Bandeira da França">
+        </figure>
+        <div class="card-conteudo">
+            <h3>França</h3>
+            <span class="tag-confederacao">UEFA</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="UEFA">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/UEFA/nl.png"
+                 alt="Bandeira da Holanda">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Holanda</h3>
+            <span class="tag-confederacao">UEFA</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="UEFA">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/UEFA/gb-eng.png"
+                 alt="Bandeira da Inglaterra">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Inglaterra</h3>
+            <span class="tag-confederacao">UEFA</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="UEFA">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/UEFA/ie.png"
+                 alt="Bandeira da Irlanda">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Irlanda</h3>
+            <span class="tag-confederacao">UEFA</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="UEFA">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/UEFA/is.png"
+                 alt="Bandeira da Islândia">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Islândia</h3>
+            <span class="tag-confederacao">UEFA</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="UEFA">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/UEFA/it.png"
+                 alt="Bandeira da Itália">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Itália</h3>
+            <span class="tag-confederacao">UEFA</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="CONCACAF">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/CONCACAF/jm.png"
+                 alt="Bandeira da Jamaica">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Jamaica</h3>
+            <span class="tag-confederacao">CONCACAF</span>
+        </div>
+    </article>
+
+
+    <article class="cards-selecao" data-confederacao="AFC">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/AFC/jp.png"
+                 alt="Bandeira do Japão">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Japão</h3>
+            <span class="tag-confederacao">AFC</span>
+        </div>
+    </article>
+
+
+    <article class="cards-selecao" data-confederacao="CAF">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/CAF/mw.png"
+                 alt="Bandeira do Maláui">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Maláui</h3>
+            <span class="tag-confederacao">CAF</span>
+        </div>
+    </article>
+
+
+    <article class="cards-selecao" data-confederacao="CAF">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/CAF/ma.png"
+                 alt="Bandeira do Marrocos">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Marrocos</h3>
+            <span class="tag-confederacao">CAF</span>
+        </div>
+    </article>
+
+    <article class="cards-selecao" data-confederacao="CONCACAF">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/CONCACAF/mx.png"
+                 alt="Bandeira do México">
+        </figure>
+        <div class="card-conteudo">
+            <h3>México</h3>
+            <span class="tag-confederacao">CONCACAF</span>
+        </div>
+    </article>
+
+
+    <article class="cards-selecao" data-confederacao="OFC">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/OFC/nz.png"
+                 alt="Bandeira da Nova Zelândia">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Nova Zelândia</h3>
+            <span class="tag-confederacao">OFC</span>
+        </div>
+    </article>
+
+
+    <article class="cards-selecao" data-confederacao="UEFA">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/UEFA/no.png"
+                 alt="Bandeira da Noruega">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Noruega</h3>
+            <span class="tag-confederacao">UEFA</span>
+        </div>
+    </article>
+
+
+    <article class="cards-selecao" data-confederacao="UEFA">
+        <figure class="bandeira-container">
+            <img src="../img/selecoesimg/UEFA/se.png"
+                 alt="Bandeira da Suécia">
+        </figure>
+        <div class="card-conteudo">
+            <h3>Suécia</h3>
+            <span class="tag-confederacao">UEFA</span>
+        </div>
+    </article>
+    </section>
+
+</main>
+<footer>
+    <p>
+        Fontes dos dados:
+        <a href="https://www.fifa.com" target="_blank" rel="noopener noreferrer">FIFA</a>,
+        <a href="https://www.cbf.com.br" target="_blank" rel="noopener noreferrer">CBF</a>
+    </p>
+    <p>Projeto escolar de Desenvolvimento Web</p>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const botoes = document.querySelectorAll('.btn-filtro');
+        const campoBusca = document.getElementById('busca-selecao');
+        const cards = document.querySelectorAll('.cards-selecao');
+        const contador = document.querySelector('.contador-selecoes');
+
+        let confederacaoAtiva = 'todas';
+
+        const normalizarTexto = (texto) => {
+            return texto
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        };
+        function filtrarSelecoes() {
+            const termoBusca = normalizarTexto(campoBusca.value.trim());
+            let visiveis = 0;
+
+            cards.forEach((card) => {
+                const confedCard = card.dataset.confederacao;
+                const nomeSelecao = normalizarTexto(card.querySelector('h3').textContent);
+
+                const bateConfederacao = confederacaoAtiva === 'todas' || confedCard === confederacaoAtiva;
+                const bateNome = nomeSelecao.includes(termoBusca);
+
+                if (bateConfederacao && bateNome) {
+                    card.style.display = '';
+                    visiveis++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            if (contador) {
+                contador.textContent = visiveis === 1
+                    ? 'Mostrando 1 seleção'
+                    : `Mostrando ${visiveis} seleções`;
+            }
+        }
+        botoes.forEach((botao) => {
+            botao.addEventListener('click', () => {
+
+                botoes.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+                botao.setAttribute('aria-pressed', 'true');
+
+                confederacaoAtiva = botao.dataset.filtro || botao.textContent.trim();
+
+                if (normalizarTexto(confederacaoAtiva) === 'todas') {
+                    confederacaoAtiva = 'todas';
+                }
+                filtrarSelecoes();
+            });
+        });
+        if (campoBusca) {
+            campoBusca.addEventListener('input', filtrarSelecoes);
+        }
+        filtrarSelecoes();
+    });
+</script>
+
+
+
+
+
+
+
+
+    </body>
+</html>
